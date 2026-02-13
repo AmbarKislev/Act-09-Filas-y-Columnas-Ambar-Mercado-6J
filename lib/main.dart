@@ -46,8 +46,8 @@ class PanaderiaFilasColumnas extends StatelessWidget {
               Expanded(
                 child: Row(
                   children: [
-                    _buildBox("Pan Dulce", Colors.orange[300]!),
-                    _buildBox("Repostería", Colors.amber[200]!),
+                    _buildBox("Pan Dulce", Colors.orange[300]!, Icons.bakery_dining),
+                    _buildBox("Repostería", Colors.amber[200]!, Icons.cake),
                   ],
                 ),
               ),
@@ -55,8 +55,8 @@ class PanaderiaFilasColumnas extends StatelessWidget {
               Expanded(
                 child: Row(
                   children: [
-                    _buildBox("Pasteles", Colors.pink[200]!),
-                    _buildBox("Orgánico", Colors.lightGreen[300]!),
+                    _buildBox("Pasteles", Colors.pink[200]!, Icons.celebration),
+                    _buildBox("Orgánico", Colors.lightGreen[300]!, Icons.eco),
                   ],
                 ),
               ),
@@ -64,8 +64,8 @@ class PanaderiaFilasColumnas extends StatelessWidget {
               Expanded(
                 child: Row(
                   children: [
-                    _buildBox("Bebidas Frías", Colors.lightBlue[200]!),
-                    _buildBox("Promociones", Colors.red[300]!),
+                    _buildBox("Bebidas Frías", Colors.lightBlue[200]!, Icons.local_cafe),
+                    _buildBox("Promociones", Colors.red[300]!, Icons.local_offer),
                   ],
                 ),
               ),
@@ -78,12 +78,13 @@ class PanaderiaFilasColumnas extends StatelessWidget {
 
 
   // Función reutilizable para crear los contenedores redondeados y separados
-  Widget _buildBox(String texto, Color color) {
+  Widget _buildBox(String texto, Color color, IconData icon) {
     return Expanded(
       child: Container(
         margin: const EdgeInsets.all(8.0), // Separación entre cuadros
         decoration: BoxDecoration(
           color: color,
+          borderRadius: BorderRadius.circular(20.0), // Bordes redondeados
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.1),
@@ -93,14 +94,21 @@ class PanaderiaFilasColumnas extends StatelessWidget {
           ],
         ),
         child: Center(
-          child: Text(
-            texto,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 40, color: Colors.black87),
+              const SizedBox(height: 8),
+              Text(
+                texto,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+            ],
           ),
         ),
       ),
